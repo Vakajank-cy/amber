@@ -534,7 +534,7 @@ function calendarDD() {
   const n = new Date();
   calMonth = new Date(n.getFullYear(), n.getMonth(), 1);
   const now = el('div', { class: 'now' }, pad2(n.getHours()) + ':' + pad2(n.getMinutes()));
-  d.append(now, el('div', { class: 'day' }, DAYS[n.getDay()] + ', ' + MONTHS[n.getMonth()] + ' ' + n.getDate() + (LANG === 'en' ? '' : ' d.')));
+  d.append(now, el('div', { class: 'day' }, (LANG === 'ru' ? DAYS[n.getDay()] + ', ' + n.getDate() + ' ' + MONTHS[n.getMonth()] : DAYS[n.getDay()] + ', ' + MONTHS[n.getMonth()] + ' ' + n.getDate() + (LANG === 'en' ? '' : ' d.'))));
   const head = el('div', { class: 'mh' });
   const grid = el('div', { class: 'g' });
   d.append(head, grid);

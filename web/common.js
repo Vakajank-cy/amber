@@ -200,16 +200,24 @@ const DATE_EN = {
   DAYS: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   DAYS_SHORT: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
 };
+const DATE_RU = {
+  MONTHS: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+  MONTHS_SHORT: ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+  MONTHS_NOM: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+  DAYS: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+  DAYS_SHORT: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+};
 function setDateLanguage(l) {
-  const src = l === 'en' ? DATE_EN : DATE_LT;
+  const src = l === 'en' ? DATE_EN : l === 'ru' ? DATE_RU : DATE_LT;
   MONTHS.splice(0, 12, ...src.MONTHS); MONTHS_SHORT.splice(0, 12, ...src.MONTHS_SHORT); MONTHS_NOM.splice(0, 12, ...src.MONTHS_NOM);
   DAYS.splice(0, 7, ...src.DAYS); DAYS_SHORT.splice(0, 7, ...src.DAYS_SHORT);
 }
 /** The language Amber shows: the setting, or Windows' own language when it is "auto". */
 function uiLanguage() {
   const l = (STATE.config && STATE.config.language) || 'auto';
-  if (l === 'en' || l === 'lt') return l;
-  return (navigator.language || '').toLowerCase().startsWith('lt') ? 'lt' : 'en';
+  if (l === 'en' || l === 'lt' || l === 'ru') return l;
+  const n = (navigator.language || '').toLowerCase();
+  return n.startsWith('lt') ? 'lt' : /^(ru|uk|be)/.test(n) ? 'ru' : 'en';
 }
 
 function plural(n, one, few, many) {

@@ -474,7 +474,7 @@ RENDER.keyboard = P => {
 
 RENDER.general = P => {
   P.append(grp('Kalba', null,
-    row('Amber kalba', null, sel('language', [['auto', 'Pagal Windows'], ['en', 'English'], ['lt', 'Lietuvių']]))));
+    row('Amber kalba', null, sel('language', [['auto', 'Pagal Windows'], ['en', 'English'], ['lt', 'Lietuvių'], ['ru', 'Русский']]))));
   P.append(grp('Paleidimas', null,
     row('Paleisti Amber kartu su Windows', null, toggle('autostart'))));
   P.append(grp('Islet (Dynamic Island)', 'Amber meniu juostos viduryje yra vietos jūsų Islet salelei. Amber ieško Islet.exe šalia Amber.exe, Atsisiuntimuose, Darbalaukyje ir Dokumentuose.',
@@ -492,7 +492,7 @@ async function checkUpdates(btn) {
   btn.disabled = false; btn.textContent = 'Ieškoti atnaujinimų';
   if (u.error) { toast('Nepavyko patikrinti atnaujinimų'); return; }
   if (!u.newer) { toast('Turite naujausią Amber (' + u.current + ')'); return; }
-  const ok = await confirmBox({ title: 'Yra nauja Amber versija: ' + u.latest, text: (u.notes ? u.notes + '\n\n' : '') + (LANG === 'en' ? 'Amber downloads the new version and restarts by itself.' : 'Amber atsisiųs naują versiją ir pats paleis save iš naujo.'), ok: 'Atnaujinti', icon: logo(56) });
+  const ok = await confirmBox({ title: 'Yra nauja Amber versija: ' + u.latest, text: (u.notes ? u.notes + '\n\n' : '') + (LANG === 'en' ? 'Amber downloads the new version and restarts by itself.' : LANG === 'ru' ? 'Amber скачает новую версию и сам перезапустится.' : 'Amber atsisiųs naują versiją ir pats paleis save iš naujo.'), ok: 'Atnaujinti', icon: logo(56) });
   if (ok) { api('/api/update/install', {}); toast('Atsisiunčiama…', 4000); }
 }
 on('update-progress', d => {

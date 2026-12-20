@@ -30,7 +30,7 @@ type Config struct {
 	IsletPath    string   `json:"isletPath"`
 	IsletStart   bool     `json:"isletStart"`
 	Transparency bool     `json:"transparency"`
-	Language     string   `json:"language"` // "auto" (same as Windows) | "lt" | "en"
+	Language     string   `json:"language"` // "auto" (same as Windows) | "lt" | "en" | "ru" (Go-side texts use English for "ru")
 	FinderView   string   `json:"finderView"`
 	ShowHidden   bool     `json:"showHidden"`
 	FirstRun     bool     `json:"firstRunDone"`

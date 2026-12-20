@@ -2,7 +2,7 @@
 
 **A Mac-style shell for Windows 10 and 11.** Start one program, `Amber.exe`, and Windows gets a menu bar, a Dock, Launchpad-style apps, Spotlight-style search, a Finder-style file browser and its own Settings — while it stays Windows underneath.
 
-In English and Lithuanian ([lietuviškai](README.lt.md)).
+In English, Lithuanian and Russian ([lietuviškai](README.lt.md)). The app itself speaks all three.
 
 ![Weather in the menu bar](docs/weather.png)
 
@@ -29,7 +29,7 @@ Get **`Amber-Windows.zip`** from **[Releases](../../releases/latest)**, unzip it
 
 ### New in 1.1
 
-- **English** — Amber follows the Windows language; change it in *Settings → General → Language*
+- **English, Lithuanian and Russian** — Amber follows the Windows language; change it in *Settings → General → Language*
 - **Weather in the menu bar** — the temperature next to the clock, click it for a 5-day forecast. Pick your city in *Settings → Menu Bar* (data from [Open-Meteo](https://open-meteo.com), no account needed)
 - **Hot corners** — rest the pointer in a screen corner to open Apps or Search, show the desktop, open Task View, lock the screen or open Settings (*Settings → Desktop & Dock*)
 - **Wallpaper that changes through the day** — fog in the morning, the Baltic sea by day, amber in the evening, night after dark (*Settings → Wallpaper*)
